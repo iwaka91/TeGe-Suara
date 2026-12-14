@@ -15,28 +15,32 @@ jobs:
       run:
         working-directory: Aplikasi Android
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Compile OmniVoice for ARM64
         run: bash native.sh
       - name: Package and verify
-        if: hashFiles('Aplikasi Android/build.sh') != ''
         run: bash build.sh
-      - uses: actions/upload-artifact@v4
-        if: hashFiles('Aplikasi Android/build.sh') != ''
+      - uses: actions/upload-artifact@v6
         with:
           name: TeGe-Suara-ARM64
           path: Aplikasi Android/out/TeGe-Suara.apk
           compression-level: 0
           retention-days: 1
           if-no-files-found: error
+      - name: Install and open on Android 15 emulator
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[test-ui]')
+        timeout-minutes: 10
+        run: |
+          sudo chmod a+rw /dev/kvm
+          bash tests/launch.sh
   verify-model:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[test-model]')
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Test GGUF download, Indonesian synthesis and reference audio on Linux CPU
