@@ -1,0 +1,33 @@
+name: TeGe Suara Android
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Aplikasi Android/**'
+      - '.github/workflows/android.yml'
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: Aplikasi Android
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile OmniVoice for ARM64
+        run: bash native.sh
+      - name: Package and verify
+        if: hashFiles('Aplikasi Android/build.sh') != ''
+        run: bash build.sh
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('Aplikasi Android/build.sh') != ''
+        with:
+          name: TeGe-Suara-ARM64
+          path: Aplikasi Android/out/TeGe-Suara.apk
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
