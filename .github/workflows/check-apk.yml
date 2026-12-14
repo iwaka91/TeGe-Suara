@@ -1,0 +1,44 @@
+name: Validate existing APK on Android
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        type: string
+        required: true
+        description: Android build run ID
+  push:
+    paths: ['.github/workflows/check-apk.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  launch:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'Check Android build ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install exact artifact on emulator
+        working-directory: Aplikasi Android
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+          RUN: ${{ inputs.run }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            [[ "$MESSAGE" =~ ^Check\ Android\ build\ ([0-9]+)$ ]]
+            RUN=${BASH_REMATCH[1]}
+          fi
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          gh run download "$RUN" --name TeGe-Suara-ARM64 -D out
+          sha256sum out/TeGe-Suara.apk
+          unset GH_TOKEN
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          export ANDROID_USER_HOME="$HOME/.android"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          mkdir -p "$ANDROID_AVD_HOME"
+          sudo chmod a+rw /dev/kvm
+          bash tests/launch.sh || { find "$HOME" -name 'tege.ini'; tail -40 out/emulator.log; exit 1; }
