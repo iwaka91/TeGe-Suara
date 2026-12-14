@@ -1,15 +1,18 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="id.tege.suara" android:versionCode="1" android:versionName="0.1.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="id.tege.suara.fix" android:versionCode="2" android:versionName="0.1.1">
   <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35"/>
   <uses-permission android:name="android.permission.INTERNET"/>
-  <application android:theme="@android:style/Theme.Material.Light.NoActionBar" android:label="TéGé Suara"
+  <application android:theme="@android:style/Theme.Material.Light.NoActionBar" android:label="TéGé Suara 0.1.1"
     android:allowBackup="false" android:extractNativeLibs="true" android:usesCleartextTraffic="false"
     android:icon="@drawable/mark" android:largeHeap="true">
-    <activity android:name=".Studio" android:exported="true" android:windowSoftInputMode="adjustResize"
+    <activity android:name="id.tege.suara.Studio" android:exported="true" android:windowSoftInputMode="adjustResize"
       android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden|uiMode">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
         <category android:name="android.intent.category.LAUNCHER"/>
       </intent-filter>
     </activity>
+    <provider android:name="id.tege.suara.Inbox" android:authorities="id.tege.suara.fix.inbox" android:exported="true" android:grantUriPermissions="true" android:permission="android.permission.MANAGE_DOCUMENTS">
+      <intent-filter><action android:name="android.content.action.DOCUMENTS_PROVIDER"/></intent-filter>
+    </provider>
   </application>
 </manifest>

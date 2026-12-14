@@ -17,7 +17,7 @@ done
 adb shell getprop ro.product.cpu.abilist
 adb shell input keyevent 82
 adb install out/TeGe-Suara.apk
-adb shell am start -W -n id.tege.suara/.Studio
+adb shell am start -W -n id.tege.suara.fix/id.tege.suara.Studio
 sleep 6
 adb logcat -d -b crash
 adb shell uiautomator dump /sdcard/ui.xml
@@ -30,3 +30,4 @@ print(labels)
 assert 'Unduh model' in labels and 'Siapkan model' in labels
 assert not any('gagal dimuat' in x for x in labels)
 PY
+python3 tests/export.py

@@ -115,6 +115,16 @@ public final class Studio extends Activity {
         scroll=new ScrollView(this);scroll.setBackgroundColor(BG);scroll.setFillViewport(true);
         root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         content=box(null,false,BG,14,0);scroll.addView(content,-1,-2);
+        LinearLayout recovery=box(content,false,WHITE,14,18);
+        label(recovery,"Terima WAV dari versi lama",17,INK,true);
+        space(recovery,4);
+        label(recovery,"Di aplikasi lama, pilih Simpan WAV lalu buka menu ☰ dan pilih TeGe Terima. Kembali ke sini untuk membuka hasil. Tidak perlu mengunduh model.",13,DIM,false);
+        space(recovery,8);
+        LinearLayout recoveryActions=box(recovery,true,0,0,0);
+        flex(button(recoveryActions,"Buka kiriman",TEAL,WHITE,this::inbox));
+        space(recoveryActions,6);
+        flex(button(recoveryActions,"Uji simpan",SOFT,TEAL,this::testSave));
+        space(content,12);
         LinearLayout model=box(content,false,DARK,16,19);
         modelTitle=label(model,"",17,MINT,true);space(model,4);
         modelNote=label(model,"",13,WHITE,false);space(model,10);
@@ -150,7 +160,7 @@ public final class Studio extends Activity {
         changed(profile,()->{saveSlot();slot=profile.getSelectedItemPosition();loadSlot();});
         changed(style,this::showReference);showReference();
         space(script,6);
-        steps=select(script,"Langkah sintesis","8  ·  Uji cepat","16  ·  Seimbang","32  ·  Detail");
+        steps=select(script,"Langkah sintesis","8  ·  Uji cepat","16  ·  Seimbang","32  ·  Lebih lama");
         steps.setSelection(prefs.getInt("steps",1));
         label(script,"Waktu pemrosesan bergantung pada panjang naskah dan kemampuan ponsel.",13,DIM,false);
         space(content,12);
@@ -160,7 +170,8 @@ public final class Studio extends Activity {
         space(output,8);LinearLayout save=box(output,true,0,0,0);
         flex(button(save,"Simpan WAV",SOFT,TEAL,()->export(30)));space(save,8);
         flex(button(save,"Simpan SRT",SOFT,TEAL,()->export(31)));
-        space(content,8);info=label(content,"OmniVoice  •  CPU ARM64  •  24 kHz  •  v0.1.0",12,DIM,false);
+        space(output,8);button(output,"Simpan WAV dalam ZIP",SOFT,TEAL,()->export(32));
+        space(content,8);info=label(content,"OmniVoice  •  CPU ARM64  •  24 kHz  •  v0.1.1",12,DIM,false);
         info.setGravity(Gravity.CENTER);
         LinearLayout dock=box(root,false,INK,14,0);
         status=label(dock,"",13,WHITE,false);space(dock,6);
@@ -195,7 +206,7 @@ public final class Studio extends Activity {
         output.setVisibility(latest==null?View.GONE:View.VISIBLE);
     }
     void about(){
-        StringBuilder t=new StringBuilder("TéGé Suara 0.1.0\nOmniVoice • k2-fsa, Han Zhu dkk.\nBobot CC BY-NC, hanya untuk penggunaan nonkomersial.\nhttps://huggingface.co/k2-fsa/OmniVoice\n\nKonversi GGUF oleh Serveurperso.\nhttps://huggingface.co/Serveurperso/OmniVoice-GGUF\n\nNaskah dan rekaman diproses di perangkat. Internet hanya dipakai saat mengunduh model. SRT mengikuti durasi tiap segmen audio, tanpa penyelarasan per kata.\n");
+        StringBuilder t=new StringBuilder("TéGé Suara 0.1.1\nOmniVoice • k2-fsa, Han Zhu dkk.\nBobot CC BY-NC, hanya untuk penggunaan nonkomersial.\nhttps://huggingface.co/k2-fsa/OmniVoice\n\nKonversi GGUF oleh Serveurperso.\nhttps://huggingface.co/Serveurperso/OmniVoice-GGUF\n\nNaskah dan rekaman diproses di perangkat. Internet hanya dipakai saat mengunduh model. SRT mengikuti durasi tiap segmen audio, tanpa penyelarasan per kata.\n");
         for(String f:new String[]{"OmniVoice.txt","GGML.txt"})try(BufferedReader r=new BufferedReader(new InputStreamReader(getAssets().open(f)))){
             t.append("\n").append(f).append("\n");String line;while((line=r.readLine())!=null)t.append(line).append('\n');
         }catch(Exception ignored){}
@@ -229,12 +240,71 @@ public final class Studio extends Activity {
         startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"),request);
     }
     void export(int req){
-        if(latest==null)return;
-        boolean wav=req==30;
-        Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-            .setType(wav?"audio/wav":"application/x-subrip")
-            .putExtra(Intent.EXTRA_TITLE,latest.getName()+(wav?".wav":".srt"));
-        startActivityForResult(i,req);
+        if(latest==null){message("Hasil belum tersedia");return;}
+        saveCopy(new File(latest,req==31?"audio.srt":"audio.wav"),req==32);
+    }
+    void saveCopy(File source,boolean asZip){
+        task("Menyalin dan memeriksa isi…",()->{
+            File tmp=new File(getCacheDir(),"export.zip");
+            try{
+                if(asZip)Exports.zip(source,tmp);
+                String ext=asZip?"zip":source.getName().endsWith(".wav")?"wav":"srt";
+                return publish(asZip?tmp:source,"TeGe",ext);
+            }finally{if(asZip)tmp.delete();}
+        });
+    }
+    String publish(File source,String prefix,String ext)throws Exception{
+        Exports.Saved saved=Exports.save(getContentResolver(),source,prefix,ext);
+        String summary=Exports.DIR+saved.name+"\n"+saved.size+" byte • Isi terverifikasi";
+        runOnUiThread(()->{
+            if(isDestroyed()||isFinishing())return;
+            new AlertDialog.Builder(this).setTitle("Berkas tersimpan").setMessage(summary)
+                .setPositiveButton("Bagikan",(d,w)->{
+                    Intent send=new Intent(Intent.ACTION_SEND)
+                        .setType(ext.equals("wav")?"audio/wav":ext.equals("zip")?"application/zip":"application/x-subrip")
+                        .putExtra(Intent.EXTRA_STREAM,saved.uri)
+                        .setClipData(ClipData.newRawUri(saved.name,saved.uri))
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    try{startActivity(Intent.createChooser(send,"Bagikan berkas"));}
+                    catch(ActivityNotFoundException e){message("Buka berkas dari Download/TeGe-Suara.");}
+                }).setNegativeButton("Tutup",null).show();
+        });
+        return summary;
+    }
+    void inbox(){
+        File[] items=Inbox.files(this);
+        if(items.length==0){
+            message("Belum ada WAV. Pilih TeGe Terima dari menu Simpan WAV di aplikasi lama.");return;
+        }
+        String[] titles=new String[items.length];
+        for(int i=0;i<items.length;i++){
+            File f=items[i];
+            titles[i]=android.text.format.DateFormat.format("dd MMM  HH:mm:ss",f.lastModified())+"  •  "+f.length()+" byte";
+        }
+        new AlertDialog.Builder(this).setTitle("Kiriman WAV").setItems(titles,(d,i)->{
+            File src=items[i];
+            new AlertDialog.Builder(this).setTitle(titles[i])
+                .setItems(new String[]{"Simpan WAV","Simpan ZIP","Hapus kiriman"},(a,j)->{
+                    if(j<2){saveCopy(src,j==1);return;}
+                    new AlertDialog.Builder(this).setMessage("Hapus salinan ini dari kotak masuk?")
+                        .setPositiveButton("Hapus",(dlg,x)->message(src.delete()?"Salinan dihapus.":"Gagal menghapus."))
+                        .setNegativeButton("Batal",null).show();
+                }).show();
+        }).show();
+    }
+    // Use the same save path as generated audio, without loading either model.
+    void testSave(){
+        task("Menguji penyimpanan WAV…",()->{
+            File sample=new File(getCacheDir(),"uji.wav");
+            short[] tone=new short[Sound.RATE];
+            for(int i=0;i<tone.length;i++)tone[i]=(short)(3000*Math.sin(2*Math.PI*440*i/Sound.RATE));
+            try{
+                try(FileOutputStream out=new FileOutputStream(sample)){
+                    out.write(Sound.header(tone.length));out.write(Sound.bytes(tone));
+                }
+                return publish(sample,"Uji-TeGe","wav");
+            }finally{sample.delete();}
+        });
     }
     static void transfer(InputStream in,OutputStream out,int max)throws IOException{
         byte[] b=new byte[65536];int n;
@@ -244,16 +314,7 @@ public final class Studio extends Activity {
         super.onActivityResult(req,res,data);
         if(res!=RESULT_OK||data==null||data.getData()==null||busy)return;
         Uri uri=data.getData();
-        if(req>=30){
-            if(latest==null)return;
-            File src=new File(latest,req==30?"audio.wav":"audio.srt");
-            task("Menyimpan hasil…",()->{
-                try(InputStream in=new FileInputStream(src);OutputStream out=getContentResolver().openOutputStream(uri,"wt")){
-                    if(out==null)throw new IOException("Lokasi tidak dapat ditulis");
-                    transfer(in,out,Integer.MAX_VALUE);
-                }return "Berkas tersimpan.";
-            });
-        }else if(req==20){
+        if(req==20){
             File dest=voice();int index=slot;
             task("Memeriksa WAV…",()->{
                 File temp=new File(getCacheDir(),"ref.tmp");
