@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="id.tege.suara" android:versionCode="1" android:versionName="0.1.0">
+  <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <application android:theme="@android:style/Theme.Material.Light.NoActionBar" android:label="TéGé Suara"
+    android:allowBackup="false" android:extractNativeLibs="true" android:usesCleartextTraffic="false"
+    android:icon="@drawable/mark" android:largeHeap="true">
+    <activity android:name=".Studio" android:exported="true" android:windowSoftInputMode="adjustResize"
+      android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden|uiMode">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>
