@@ -1,0 +1,35 @@
+name: Remove delivered Android artifact
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cleanup.yml', 'README.md']
+  workflow_dispatch:
+    inputs:
+      artifact:
+        description: 'Delivered TeGe-Suara-ARM64 artifact ID'
+        type: string
+        required: true
+permissions: {}
+jobs:
+  remove:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'Delivered Android build ')
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    steps:
+      - name: Remove only the identified temporary APK archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+          TARGET: ${{ inputs.artifact }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            [[ "$MESSAGE" =~ ^Delivered\ Android\ build\ ([0-9]+)$ ]]
+            TARGET=${BASH_REMATCH[1]}
+          fi
+          [[ "$TARGET" =~ ^[0-9]+$ ]]
+          path="repos/$GITHUB_REPOSITORY/actions/artifacts/$TARGET"
+          gh api "$path" | jq -e '.name=="TeGe-Suara-ARM64" and .workflow_run.head_branch=="main"'
+          gh api --method DELETE "$path"
+          echo "Removed artifact $TARGET"

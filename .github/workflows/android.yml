@@ -9,6 +9,7 @@ permissions:
   contents: read
 jobs:
   android:
+    if: github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'Delivered Android build ')
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     defaults:
@@ -33,6 +34,10 @@ jobs:
         if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[test-ui]')
         timeout-minutes: 10
         run: |
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          export ANDROID_USER_HOME="$HOME/.android"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          mkdir -p "$ANDROID_AVD_HOME"
           sudo chmod a+rw /dev/kvm
           bash tests/launch.sh
   verify-model:
