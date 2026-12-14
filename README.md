@@ -2,7 +2,24 @@
 
 Studio narasi Android untuk mengubah naskah menjadi audio secara lokal dengan [OmniVoice](https://github.com/k2-fsa/OmniVoice). Kode aplikasi ada di [Aplikasi Android](Aplikasi%20Android). Versi uji 0.1.0 menggunakan CPU ARM64, Android 10 ke atas, dan RAM yang disarankan minimal 8 GB.
 
-## Memulai
+## Aplikasi Windows
+
+Versi laptop Windows ada di [Aplikasi Windows](Aplikasi%20Windows): naskah jadi narasi MP3, offline, tanpa kartu grafis. Versi 1.2 punya 12 suara bawaan hasil rancangan mesin suara, bukan tiruan orang sungguhan:
+
+- Cowok: Dani (dewasa muda), Hadi (paruh baya), Feri dan Hariz (remaja), Ahmad (anak).
+- Cewek: Neng dan Yani (dewasa muda), Wati (paruh baya), Kasturi (remaja), Leci, Siti dan Siva (anak).
+
+Pengguna juga bisa menambah suara sendiri lewat rekam mikrofon atau unggah file. Simpan hanya aktif setelah pengguna menyatakan suara itu miliknya sendiri atau sudah diizinkan pemiliknya, dan hanya untuk konten non-komersial.
+
+Cara pasang:
+
+1. Unduh [TeGe_Suara_v1.2.zip](Aplikasi%20Windows/TeGe_Suara_v1.2.zip), lalu ekstrak ke folder biasa, misalnya `D:\TeGe Suara`.
+2. Klik dua kali **Pasang TeGe Suara** (sekali saja, butuh internet, unduhan ±4 GB).
+3. Klik dua kali **Buka TeGe Suara**. Browser terbuka sendiri dan aplikasi berjalan tanpa internet.
+
+Petunjuk lengkap ada di `Cara Pakai.txt`. Model tidak disimpan di repo ini; pemasang mengunduhnya langsung dari Hugging Face. Untuk memperbarui dari versi lama, cukup ganti folder `app`. Suara di folder `suara_saya` tetap aman.
+
+## Memulai (Android)
 
 1. Pasang APK uji. Buka **Unduh model** melalui Wi-Fi dan baca ketentuan penggunaan. Sediakan sekitar 2 GB ruang kosong. Biarkan aplikasi terbuka saat mengunduh atau membuat suara.
 2. Bila unduhan terhenti, pilih **Lanjut unduh**. Jika perlu, gunakan **Impor GGUF** untuk memasukkan kedua berkas di bawah. Aplikasi memeriksa ukuran dan SHA-256 setiap berkas sebelum memakainya.
