@@ -1,0 +1,65 @@
+TeGe Suara 1.2 - naskah jadi narasi bersuara, offline di laptop
+TeGe Suara ©2026 | totogutomo.com
+
+PASANG (sekali saja, butuh internet)
+1. Ekstrak ZIP ini ke folder biasa, misalnya D:\TeGe Suara
+   (jangan dijalankan langsung dari dalam ZIP).
+2. Klik dua kali "Pasang TeGe Suara".
+   Unduhan total +-4 GB. Kalau terputus, klik dua kali lagi.
+3. Tunggu sampai muncul tulisan SELESAI.
+
+MEMAKAI (tanpa internet)
+1. Klik dua kali "Buka TeGe Suara". Jendela hitam muncul dan browser
+   terbuka sendiri. JANGAN tutup jendela hitam selama memakai.
+2. Tunggu tulisan "Menyiapkan mesin suara" hilang (+-1 menit).
+3. Tempel naskah atau "Buka file .txt", atur kecepatan dan jeda,
+   lalu tekan "Buat Suara".
+4. Kalimat dibuat satu per satu. Putar tiap kalimat; yang jelek
+   tekan "Ulangi".
+5. Setelah selesai: "Unduh MP3" dan "Unduh daftar kalimat"
+   (detik mulai tiap kalimat, untuk subtitle dan potong scene).
+6. Keluar: tutup jendela hitam.
+
+PILIH SUARA (12 suara bawaan)
+- Cowok: Dani (dewasa muda), Hadi (paruh baya), Feri dan Hariz (remaja),
+  Ahmad (anak).
+- Cewek: Neng dan Yani (dewasa muda), Wati (paruh baya), Kasturi (remaja),
+  Leci, Siti, dan Siva (anak).
+- Pilih di bagian atas ("Suara: ..."). Dengar contohnya di "Kelola suara".
+- Suara bawaan dirancang dengan mesin suara, bukan tiruan orang sungguhan.
+
+MENAMBAH SUARA BARU
+1. Klik "+ Tambah Suara", isi nama suara.
+2. Pilih "Rekam langsung" (bacakan kalimat yang tampil) atau
+   "Unggah file" (MP3/WAV/M4A, lalu ketik persis apa yang diucapkan).
+   Contoh suara 8-15 detik, ruangan sepi, satu orang bicara.
+3. Tekan "Uji Suara" untuk mendengar hasilnya (+-1-3 menit).
+4. Centang pernyataan (suara sendiri atau sudah diizinkan, untuk
+   konten non-komersial), lalu tekan "Simpan".
+5. Pilih suara di bagian atas ("Suara: ..."). "Kelola suara" untuk
+   mendengar contoh, ganti nama, atau hapus suara.
+- Suara tersimpan di folder suara_saya dan tidak hilang saat aplikasi
+  diperbarui.
+- Hanya untuk suara sendiri atau orang yang sudah memberi izin.
+
+MEMPERBARUI APLIKASI (dari versi 1.0 atau 1.1)
+- Cukup ganti folder "app" dengan folder "app" yang baru.
+  Tidak perlu menjalankan "Pasang TeGe Suara" lagi.
+- Suara di folder suara_saya tetap aman.
+
+TIPS NASKAH
+- Tulis angka dengan huruf (seribu sembilan ratus empat puluh lima).
+- Baris kosong = jeda paragraf.
+- Kata yang salah ucap: ubah ejaannya sesuai bunyi, lalu Ulangi.
+
+CATATAN
+- Kalau laptop/aplikasi tertutup di tengah jalan, kalimat yang sudah
+  jadi tetap tersimpan. Buka lagi, tekan "Buat / Lanjutkan Suara".
+- Hasil kerja ada di folder hasil\proyek_aktif.
+- Kecepatan tergantung laptop: kira-kira 1 menit per kalimat di laptop
+  tanpa kartu grafis.
+- Model suara OmniVoice berlisensi non-komersial (CC-BY-NC): hanya untuk
+  konten pembelajaran gratis, tidak untuk dijual.
+
+Pembuat: Toto Gutomo, Guru SMA Negeri 3 Maliku
+Dukung pengembang dg traktir: https://saweria.co/totogutomo

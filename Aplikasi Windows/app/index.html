@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeGe Suara</title>
+<style>
+:root{--hijau:#0E6B66;--hijau-tua:#0A4F4B;--hijau-muda:#E6F1EF;--oranye:#C8551E;--tinta:#1C2629;--abu:#5B6669;--garis:#E2DED4;--latar:#F4F2EC}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--latar);color:var(--tinta);font-family:Inter,"Segoe UI",system-ui,sans-serif}
+a{color:var(--hijau)}a:hover{color:var(--hijau-tua)}
+h1,.judul{font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed}
+textarea:focus,button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--hijau);outline-offset:2px}
+.wadah{max-width:1200px;margin:0 auto;padding:16px 32px}
+header{background:#fff;border-bottom:1px solid var(--garis)}
+.kepala{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.merek{display:flex;align-items:center;gap:14px}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--hijau);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+h1{margin:0;font-size:22px;line-height:1.2}
+.sub{margin:2px 0 0;font-size:13px;color:var(--abu)}
+.lencana{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--hijau-muda);color:var(--hijau-tua);font-size:13px;font-weight:600}
+.tautan{background:none;border:0;color:var(--hijau);font-size:14px;font-weight:500;padding:10px 12px;text-decoration:underline}
+main{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;padding-top:24px;padding-bottom:24px}
+.kartu{background:#fff;border:1px solid var(--garis);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.kiri{flex:1 1 420px}.kanan{flex:1.3 1 480px}
+.judul{margin:0;font-size:18px;font-weight:700}
+.baris{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tombol{text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #C9C4B8;border-radius:10px;background:#fff;color:var(--tinta);font-size:14px;font-weight:500}
+.tombol:disabled{background:#F7F6F2;border-color:var(--garis);color:#6F7A7C}
+textarea{width:100%;min-height:240px;resize:vertical;border:1px solid #C9C4B8;border-radius:12px;padding:14px;font:15px/1.6 inherit;font-family:inherit;color:var(--tinta);background:#FBFAF7}
+.ket{margin:-6px 0 0;font-size:13px;color:var(--abu)}
+.pengaturan{border-top:1px solid #ECE8DF;padding-top:16px;display:flex;flex-direction:column;gap:14px}
+.kisi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kisi label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:6px}
+.kisi span{color:var(--hijau)}
+input[type=range]{accent-color:var(--hijau);width:100%}
+.utama{min-height:52px;border:0;border-radius:12px;background:var(--oranye);color:#fff;font-size:17px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.utama.henti{background:var(--tinta)}
+.utama:disabled{background:#D9D4C9;color:#5B6669}
+.info{background:var(--latar);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.bar{height:10px;border-radius:999px;background:var(--garis);overflow:hidden}
+.isi-bar{height:100%;background:var(--hijau);border-radius:999px;width:0;transition:width .4s}
+.kecil{margin:0;font-size:12px;color:var(--abu)}
+ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto}
+li{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--garis);border-radius:12px}
+.no{flex:none;width:28px;font-weight:600;color:var(--abu)}
+.teks{flex:1;min-width:0;margin:0;font-size:14px;line-height:1.45}
+.st{flex:none;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.st-jadi{color:var(--hijau-tua);background:var(--hijau-muda)}
+.st-dibuat{color:#8A3A12;background:#FBE9DF}
+.st-menunggu{color:#4A5558;background:#EEECE6}
+.ikon{flex:none;width:44px;height:44px;padding:0;justify-content:center}
+.kosong{font-size:14px;color:var(--abu);margin:0}
+.pemutar{border-top:1px solid #ECE8DF;padding-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.pemutar audio{flex:1 1 220px;min-width:0;height:44px}
+.gelap{background:var(--tinta);color:#fff;border-color:var(--tinta);font-weight:600}
+.gelap:disabled{background:#D9D4C9;border-color:#D9D4C9;color:#5B6669}
+.peringatan{background:#FBE9DF;color:#7A3110;border-radius:12px;padding:12px 16px;font-size:14px;margin:0}
+footer{border-top:1px solid var(--garis);padding:16px 32px;text-align:center;font-size:13px;color:var(--abu)}
+dialog{border:0;border-radius:16px;padding:28px;max-width:440px;width:calc(100% - 32px);color:var(--tinta)}
+dialog::backdrop{background:rgba(28,38,41,.45)}
+dialog h2{margin:0 0 4px;font-size:20px}
+dialog p{margin:8px 0;font-size:14px;line-height:1.55}
+#pilihSuara{border:0;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer;padding:2px}
+dialog.lebar{max-width:560px}
+.kolom{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;margin-top:14px}
+.kolom input[type=text],.kolom textarea{border:1px solid #C9C4B8;border-radius:10px;padding:10px 12px;font:15px/1.5 inherit;font-family:inherit;font-weight:400;color:var(--tinta);background:#FBFAF7;min-height:44px}
+.kolom textarea{min-height:0;resize:vertical}
+fieldset{border:0;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}
+legend{font-size:13px;font-weight:600;padding:0;margin-bottom:8px;width:100%}
+fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:32px}
+blockquote{margin:6px 0 10px;padding:12px 14px;background:var(--hijau-muda);border-radius:10px;font-size:15px;line-height:1.55}
+.aksi{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:18px}
+.merah{color:#9B2C2C}
+.setuju{display:flex;align-items:flex-start;gap:10px;margin-top:16px;font-size:14px;line-height:1.5;cursor:pointer}
+.setuju input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--hijau)}
+.rekam-aktif{background:#9B2C2C;color:#fff;border-color:#9B2C2C}
+.daftar-suara{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:none}
+.daftar-suara li{gap:10px;flex-wrap:wrap}
+.daftar-suara .nm{flex:1 1 140px;font-weight:600}
+@media (max-width:640px){.wadah{padding:12px 16px}.kisi{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wadah kepala">
+    <div class="merek">
+      <div class="logo judul" aria-hidden="true">TS</div>
+      <div>
+        <h1>TeGe Suara</h1>
+        <p class="sub">Naskah jadi narasi bersuara: 12 suara bawaan atau suara Anda, offline di laptop</p>
+      </div>
+    </div>
+    <div class="baris">
+      <label class="lencana" for="pilihSuara">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        Suara:
+        <select id="pilihSuara"></select></label>
+      <button type="button" class="tombol" id="bukaTambah">+ Tambah Suara</button>
+      <button type="button" class="tautan" id="bukaKelola">Kelola suara</button>
+      <button type="button" class="tautan" id="bukaTentang">Tentang</button>
+    </div>
+  </div>
+</header>
+
+<main class="wadah">
+  <section class="kartu kiri" aria-label="Naskah dan pengaturan">
+    <p class="peringatan" id="infoMesin">Menyiapkan mesin suara… (±1 menit)</p>
+    <div class="baris">
+      <label for="naskah" class="judul">1. Naskah</label>
+      <button type="button" class="tombol" id="bukaFile">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/></svg>
+        Buka file .txt</button>
+      <input type="file" id="pilihFile" accept=".txt,text/plain" hidden>
+    </div>
+    <textarea id="naskah" placeholder="Tempel naskah di sini. Tulis angka dengan huruf. Baris kosong = jeda paragraf."></textarea>
+    <p class="ket" id="ringkas">0 kalimat</p>
+
+    <div class="pengaturan">
+      <p class="judul">2. Pengaturan</p>
+      <div class="kisi">
+        <label>Kecepatan <span id="vKec">1,0×</span>
+          <input id="kecepatan" type="range" min="0.8" max="1.2" step="0.05" value="1"></label>
+        <label>Jeda kalimat <span id="vJk">0,25 dtk</span>
+          <input id="jedaKal" type="range" min="0" max="1" step="0.05" value="0.25"></label>
+        <label>Jeda paragraf <span id="vJp">0,5 dtk</span>
+          <input id="jedaPar" type="range" min="0" max="2" step="0.1" value="0.5"></label>
+      </div>
+    </div>
+
+    <button type="button" class="utama" id="tombolBuat" disabled>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 10v4M7 7v10M11 4v16M15 8v8M19 11v2"/></svg>
+      <span id="labelBuat">Buat Suara</span></button>
+  </section>
+
+  <section class="kartu kanan" aria-label="Hasil">
+    <p class="judul">3. Hasil</p>
+    <div class="info" id="kotakKemajuan" hidden>
+      <div class="baris"><strong id="teksKemajuan">-</strong><span id="teksSisa" style="color:var(--abu)"></span></div>
+      <div class="bar" role="progressbar" aria-label="Kemajuan" aria-valuemin="0" aria-valuemax="100" id="bar"><div class="isi-bar" id="isiBar"></div></div>
+      <p class="kecil" id="catatanAman">Aman ditutup: kalimat yang sudah jadi tersimpan. Tekan Buat Suara lagi untuk melanjutkan.</p>
+    </div>
+    <p class="kosong" id="kosong">Belum ada suara. Tulis naskah, lalu tekan Buat Suara.</p>
+    <ol id="daftar"></ol>
+    <div class="pemutar">
+      <audio id="pemutar" controls preload="none" aria-label="Narasi lengkap"></audio>
+      <a class="tombol gelap" id="unduhMp3" href="/audio/narasi.mp3?unduh=1" aria-disabled="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        Unduh MP3</a>
+      <a class="tombol" id="unduhDaftar" href="/unduh/daftar_kalimat.txt" aria-disabled="true">Unduh daftar kalimat</a>
+    </div>
+  </section>
+</main>
+
+<footer>TeGe Suara ©2026 | <a href="https://totogutomo.com" target="_blank" rel="noopener">totogutomo.com</a></footer>
+
+<dialog id="tentang" aria-labelledby="judulTentang">
+  <h2 id="judulTentang" class="judul">TeGe Suara</h2>
+  <p class="kecil">Versi 1.2 · 12 suara bawaan dan suara Anda</p>
+  <p><strong>Toto Gutomo</strong><br>Guru SMA Negeri 3 Maliku</p>
+  <p>Suara bawaan dirancang dengan mesin suara, bukan tiruan suara orang sungguhan.</p>
+  <p>Mesin suara: OmniVoice (k2-fsa). Modelnya berlisensi non-komersial (CC-BY-NC): hanya untuk konten pembelajaran gratis, tidak untuk dijual.</p>
+  <p><a href="https://saweria.co/totogutomo" target="_blank" rel="noopener">Dukung pengembang dg traktir</a></p>
+  <form method="dialog" style="margin-top:16px;text-align:right"><button class="tombol" type="submit">Tutup</button></form>
+</dialog>
+
+<dialog id="dlgTambah" class="lebar" aria-labelledby="judulTambah">
+  <h2 id="judulTambah" class="judul">Tambah Suara</h2>
+  <p class="peringatan">Hanya untuk suara Anda sendiri atau orang yang sudah memberi izin. Hasilnya hanya untuk konten non-komersial.</p>
+  <label class="kolom">Nama suara
+    <input type="text" id="tNama" maxlength="40" placeholder="mis. Pak Toto"></label>
+  <fieldset>
+    <legend>Contoh suara: 8–15 detik, ruangan sepi, satu orang bicara</legend>
+    <label><input type="radio" name="cara" value="rekam" checked> Rekam langsung</label>
+    <label><input type="radio" name="cara" value="unggah"> Unggah file</label>
+  </fieldset>
+  <div id="panelRekam">
+    <p class="kecil">Bacakan kalimat ini dengan suara biasa, tidak terburu-buru:</p>
+    <blockquote id="kalimatBaca">Selamat pagi, anak-anak. Hari ini kita akan belajar sejarah bersama. Siapkan buku catatan, lalu dengarkan baik-baik, ya.</blockquote>
+    <div class="baris" style="justify-content:flex-start">
+      <button type="button" class="tombol" id="tRekam">● Mulai rekam</button>
+      <span id="tWaktu" class="kecil"></span>
+    </div>
+  </div>
+  <div id="panelUnggah" hidden>
+    <label class="kolom">Pilih file suara (MP3, WAV, M4A)
+      <input type="file" id="tFile" accept="audio/*,.mp3,.wav,.m4a,.ogg"></label>
+  </div>
+  <audio id="tPratinjau" controls hidden style="width:100%;margin-top:12px"></audio>
+  <p class="kecil" id="tInfo"></p>
+  <label class="kolom">Teks yang diucapkan di contoh suara (harus persis sama)
+    <textarea id="tTeks" rows="3"></textarea></label>
+  <p id="tPesan" role="status" style="font-size:14px"></p>
+  <audio id="tHasilUji" controls hidden style="width:100%"></audio>
+  <label class="setuju"><input type="checkbox" id="tSetuju">
+    <span>Saya menyatakan ini suara saya sendiri atau sudah mendapat izin pemiliknya, dan hanya untuk konten non-komersial.</span></label>
+  <div class="aksi">
+    <button type="button" class="tombol" id="tBatal">Batal</button>
+    <button type="button" class="tombol" id="tUji">Uji Suara</button>
+    <button type="button" class="tombol gelap" id="tSimpan" disabled>Simpan</button>
+  </div>
+</dialog>
+
+<dialog id="dlgKelola" class="lebar" aria-labelledby="judulKelola">
+  <h2 id="judulKelola" class="judul">Kelola suara</h2>
+  <p class="kecil">Suara tersimpan di folder <strong>suara_saya</strong> dan tidak hilang saat aplikasi diperbarui.</p>
+  <ul class="daftar-suara" id="daftarSuara"></ul>
+  <form method="dialog" class="aksi"><button class="tombol" type="submit">Tutup</button></form>
+</dialog>
+
+<audio id="pemutarKalimat" preload="none"></audio>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let st = null, sudahIsi = false;
+
+function koma(x, d) { return Number(x).toFixed(d).replace('.', ','); }
+function waktu(dtk) {
+  dtk = Math.max(0, Math.round(dtk));
+  if (dtk < 60) return dtk + ' detik';
+  const m = Math.round(dtk / 60);
+  return m < 60 ? m + ' menit' : Math.floor(m / 60) + ' jam ' + (m % 60) + ' menit';
+}
+function hitungKalimat(t) {
+  return t.trim().split(/\n\s*\n/).map(p => p.replace(/\s+/g, ' ').trim()).filter(Boolean)
+    .reduce((n, p) => n + p.split(/(?<=[.!?])\s+/).filter(k => k.trim()).length, 0);
+}
+function perbaruiRingkas() {
+  const n = hitungKalimat($('naskah').value);
+  const per = st ? st.perkiraan_per_kalimat : 60;
+  $('ringkas').textContent = n + ' kalimat · perkiraan ±' + waktu(n * per) +
+    ' · Tulis angka dengan huruf. Baris kosong = jeda paragraf.';
+}
+function perbaruiLabel() {
+  $('vKec').textContent = koma($('kecepatan').value, 2).replace(/0$/, '') + '×';
+  $('vJk').textContent = koma($('jedaKal').value, 2) + ' dtk';
+  $('vJp').textContent = koma($('jedaPar').value, 1) + ' dtk';
+}
+
+async function kirim(url, data) {
+  const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) });
+  if (!r.ok) { const j = await r.json().catch(() => ({})); alert(j.galat || 'Gagal.'); }
+  muat();
+}
+
+const LABEL = { jadi: 'Jadi', dibuat: 'Sedang dibuat', menunggu: 'Menunggu' };
+function gambarDaftar(items, berjalan) {
+  const ol = $('daftar');
+  ol.innerHTML = '';
+  $('kosong').hidden = items.length > 0;
+  for (const it of items) {
+    const li = document.createElement('li');
+    const no = document.createElement('span'); no.className = 'no'; no.textContent = String(it.no).padStart(2, '0');
+    const p = document.createElement('p'); p.className = 'teks'; p.textContent = it.teks;
+    const s = document.createElement('span'); s.className = 'st st-' + it.status; s.textContent = LABEL[it.status] || it.status;
+    const putar = document.createElement('button');
+    putar.type = 'button'; putar.className = 'tombol ikon'; putar.setAttribute('aria-label', 'Putar kalimat ' + it.no);
+    putar.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+    putar.disabled = it.status !== 'jadi';
+    putar.onclick = () => { const a = $('pemutarKalimat'); a.src = '/audio/kalimat/' + it.no + '?t=' + Date.now(); a.play(); };
+    const ulang = document.createElement('button');
+    ulang.type = 'button'; ulang.className = 'tombol'; ulang.textContent = 'Ulangi';
+    ulang.disabled = it.status !== 'jadi' || berjalan;
+    ulang.onclick = () => kirim('/api/ulang', { no: it.no });
+    li.append(no, p, s, putar, ulang);
+    ol.append(li);
+  }
+}
+
+let jejak = '';
+function terapkan(s) {
+  st = s;
+  const siap = s.mesin === 'siap';
+  $('infoMesin').hidden = siap;
+  $('infoMesin').textContent = s.mesin_pesan + (s.mesin === 'menyiapkan' ? ' (±1 menit)' : '');
+  if (!sudahIsi) {
+    $('naskah').value = s.naskah || '';
+    $('kecepatan').value = s.pengaturan.kecepatan;
+    $('jedaKal').value = s.pengaturan.jeda_kalimat;
+    $('jedaPar').value = s.pengaturan.jeda_paragraf;
+    perbaruiLabel();
+    sudahIsi = true;
+  }
+  perbaruiRingkas();
+  const tb = $('tombolBuat');
+  tb.disabled = !siap;
+  tb.classList.toggle('henti', s.berjalan);
+  $('labelBuat').textContent = s.berjalan ? 'Hentikan' : (s.total && s.selesai < s.total ? 'Buat / Lanjutkan Suara' : 'Buat Suara');
+
+  const k = JSON.stringify([s.items, s.berjalan]);
+  if (k !== jejak) { gambarDaftar(s.items, s.berjalan); jejak = k; }
+  terapkanSuara(s);
+
+  $('kotakKemajuan').hidden = !s.total;
+  if (s.total) {
+    const pct = Math.round(100 * s.selesai / s.total);
+    $('isiBar').style.width = pct + '%';
+    $('bar').setAttribute('aria-valuenow', pct);
+    let t = s.berjalan ? 'Membuat suara… ' + s.selesai + ' dari ' + s.total + ' kalimat'
+      : (s.narasi_siap ? 'Selesai: ' + s.total + ' kalimat · ' + waktu(s.durasi_narasi) : s.selesai + ' dari ' + s.total + ' kalimat jadi');
+    if (s.pesan && !s.berjalan && !s.narasi_siap) t += ' · ' + s.pesan;
+    $('teksKemajuan').textContent = t;
+    $('catatanAman').hidden = s.narasi_siap;
+    $('teksSisa').textContent = s.berjalan ? 'Sisa ±' + waktu(s.sisa_detik) + (s.perkiraan_pasti ? '' : ' (perkiraan awal)') : '';
+  }
+  for (const id of ['unduhMp3', 'unduhDaftar']) {
+    $(id).setAttribute('aria-disabled', String(!s.narasi_siap));
+    $(id).style.pointerEvents = s.narasi_siap ? '' : 'none';
+    $(id).style.opacity = s.narasi_siap ? '' : '0.5';
+  }
+  const src = s.narasi_siap ? '/audio/narasi.mp3?d=' + s.durasi_narasi : '';
+  if ($('pemutar').dataset.src !== src) {
+    $('pemutar').dataset.src = src;
+    if (src) $('pemutar').src = src; else $('pemutar').removeAttribute('src');
+  }
+}
+
+async function muat() {
+  try { terapkan(await (await fetch('/api/status')).json()); }
+  catch (e) { $('infoMesin').hidden = false; $('infoMesin').textContent = 'TeGe Suara tidak tersambung. Jalankan lagi "Buka TeGe Suara".'; }
+}
+
+$('tombolBuat').onclick = () => {
+  if (st && st.berjalan) return kirim('/api/batal');
+  if (!$('naskah').value.trim()) return alert('Naskah masih kosong.');
+  kirim('/api/buat', {
+    naskah: $('naskah').value, kecepatan: +$('kecepatan').value,
+    jeda_kalimat: +$('jedaKal').value, jeda_paragraf: +$('jedaPar').value
+  });
+};
+$('bukaFile').onclick = () => $('pilihFile').click();
+$('pilihFile').onchange = (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader(); r.onload = () => { $('naskah').value = r.result; perbaruiRingkas(); }; r.readAsText(f, 'utf-8');
+  e.target.value = '';
+};
+$('naskah').oninput = perbaruiRingkas;
+for (const id of ['kecepatan', 'jedaKal', 'jedaPar']) $(id).oninput = perbaruiLabel;
+$('bukaTentang').onclick = () => $('tentang').showModal();
+
+// ---------- suara ----------
+let jejakSuara = '';
+function terapkanSuara(s) {
+  const sel = $('pilihSuara');
+  const kunciS = JSON.stringify([s.daftar_suara, s.suara]);
+  if (kunciS !== jejakSuara) {
+    jejakSuara = kunciS;
+    sel.innerHTML = '';
+    const grup = {};
+    for (const v of s.daftar_suara) {
+      const g = v.bawaan ? (v.kelompok || 'Bawaan') : 'Suara saya';
+      if (!grup[g]) { grup[g] = document.createElement('optgroup'); grup[g].label = g; sel.append(grup[g]); }
+      const o = document.createElement('option'); o.value = v.id;
+      o.textContent = v.nama + (v.ket ? ' (' + v.ket + ')' : ''); grup[g].append(o);
+    }
+    sel.value = s.suara;
+    if ($('dlgKelola').open) gambarKelola();
+  }
+  sel.disabled = s.berjalan;
+  $('bukaTambah').disabled = s.berjalan;
+}
+$('pilihSuara').onchange = (e) => { jejakSuara = ''; kirim('/api/suara/pilih', { id: e.target.value }); };
+
+function gambarKelola() {
+  const ul = $('daftarSuara'); ul.innerHTML = '';
+  for (const v of (st ? st.daftar_suara : [])) {
+    const li = document.createElement('li');
+    const nm = document.createElement('span'); nm.className = 'nm';
+    nm.textContent = v.nama + (v.bawaan ? ' (' + [v.kelompok, v.ket].filter(Boolean).join(' ').toLowerCase() + ', bawaan)' : '');
+    const putar = document.createElement('button');
+    putar.type = 'button'; putar.className = 'tombol ikon'; putar.setAttribute('aria-label', 'Dengar contoh suara ' + v.nama);
+    putar.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+    putar.onclick = () => { const a = $('pemutarKalimat'); a.src = '/audio/contoh/' + v.id + '?t=' + Date.now(); a.play(); };
+    li.append(nm, putar);
+    if (!v.bawaan) {
+      const gn = document.createElement('button'); gn.type = 'button'; gn.className = 'tombol'; gn.textContent = 'Ganti nama';
+      gn.onclick = async () => {
+        const baru = prompt('Nama baru untuk suara "' + v.nama + '":', v.nama);
+        if (baru && baru.trim() && baru.trim() !== v.nama) { jejakSuara = ''; await kirim('/api/suara/ganti_nama', { id: v.id, nama: baru.trim() }); }
+      };
+      const hp = document.createElement('button'); hp.type = 'button'; hp.className = 'tombol merah'; hp.textContent = 'Hapus';
+      hp.onclick = async () => {
+        if (confirm('Hapus suara "' + v.nama + '"? Contoh suaranya ikut terhapus.')) { jejakSuara = ''; await kirim('/api/suara/hapus', { id: v.id }); }
+      };
+      li.append(gn, hp);
+    }
+    ul.append(li);
+  }
+}
+$('bukaKelola').onclick = () => { gambarKelola(); $('dlgKelola').showModal(); };
+
+// Tambah suara: rekam atau unggah -> WAV 24 kHz mono -> dikirim ke mesin
+let contoh = null;  // { b64, durasi }
+let perekam = null, potonganRekam = [], pewaktu = null;
+
+function pesanTambah(t, galat) { $('tPesan').textContent = t; $('tPesan').className = galat ? 'merah' : ''; }
+
+function keWavB64(data, sr) {
+  const n = data.length, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+  const tulis = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  tulis(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); tulis(8, 'WAVE'); tulis(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true);
+  v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); tulis(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) { const x = Math.max(-1, Math.min(1, data[i])); v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7fff, true); }
+  const bytes = new Uint8Array(buf); let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return { b64: btoa(bin), blob: new Blob([buf], { type: 'audio/wav' }) };
+}
+
+async function siapkanContoh(arrayBuffer) {
+  contoh = null; $('tHasilUji').hidden = true;
+  try {
+    const ctx = new AudioContext();
+    const asli = await ctx.decodeAudioData(arrayBuffer);
+    ctx.close();
+    const durasi = Math.min(asli.duration, 30);
+    const off = new OfflineAudioContext(1, Math.ceil(durasi * 24000), 24000);
+    const src = off.createBufferSource(); src.buffer = asli; src.connect(off.destination); src.start(0);
+    const hasil = await off.startRendering();
+    const w = keWavB64(hasil.getChannelData(0), 24000);
+    contoh = { b64: w.b64, durasi: asli.duration };
+    $('tPratinjau').src = URL.createObjectURL(w.blob); $('tPratinjau').hidden = false;
+    let info = 'Panjang contoh: ' + Math.round(asli.duration) + ' detik.';
+    if (asli.duration > 20) info += ' Terlalu panjang: potong dulu jadi 8–15 detik.';
+    else if (asli.duration < 5) info += ' Terlalu pendek: pakai 8–15 detik.';
+    $('tInfo').textContent = info;
+    pesanTambah('');
+  } catch (e) {
+    $('tPratinjau').hidden = true; $('tInfo').textContent = '';
+    pesanTambah('Berkas suara tidak bisa dibaca. Coba file lain (MP3, WAV, atau M4A).', true);
+  }
+}
+
+function aturCara() {
+  const rekam = document.querySelector('input[name=cara]:checked').value === 'rekam';
+  $('panelRekam').hidden = !rekam; $('panelUnggah').hidden = rekam;
+  const kalimat = $('kalimatBaca').textContent.trim();
+  if (rekam && !$('tTeks').value.trim()) $('tTeks').value = kalimat;
+  if (!rekam && $('tTeks').value.trim() === kalimat) $('tTeks').value = '';
+}
+for (const r of document.querySelectorAll('input[name=cara]')) r.onchange = aturCara;
+
+$('bukaTambah').onclick = () => {
+  contoh = null; $('tNama').value = ''; $('tTeks').value = ''; $('tFile').value = '';
+  $('tPratinjau').hidden = true; $('tHasilUji').hidden = true; $('tInfo').textContent = ''; $('tWaktu').textContent = '';
+  document.querySelector('input[name=cara][value=rekam]').checked = true; aturCara(); pesanTambah('');
+  $('tSetuju').checked = false; $('tSimpan').disabled = true;
+  $('dlgTambah').showModal();
+};
+
+function hentikanRekam() { if (perekam && perekam.state === 'recording') perekam.stop(); }
+$('tRekam').onclick = async () => {
+  if (perekam && perekam.state === 'recording') return hentikanRekam();
+  try {
+    const aliran = await navigator.mediaDevices.getUserMedia({ audio: true });
+    potonganRekam = [];
+    perekam = new MediaRecorder(aliran);
+    perekam.ondataavailable = (e) => e.data.size && potonganRekam.push(e.data);
+    perekam.onstop = async () => {
+      clearInterval(pewaktu); aliran.getTracks().forEach(t => t.stop());
+      $('tRekam').textContent = '● Rekam ulang'; $('tRekam').classList.remove('rekam-aktif');
+      await siapkanContoh(await new Blob(potonganRekam).arrayBuffer());
+    };
+    perekam.start();
+    const mulai = Date.now();
+    $('tRekam').textContent = '■ Berhenti'; $('tRekam').classList.add('rekam-aktif');
+    $('tWaktu').textContent = 'Merekam… 0 dtk';
+    pewaktu = setInterval(() => {
+      const d = Math.round((Date.now() - mulai) / 1000);
+      $('tWaktu').textContent = 'Merekam… ' + d + ' dtk';
+      if (d >= 20) hentikanRekam();
+    }, 250);
+  } catch (e) {
+    pesanTambah('Mikrofon tidak bisa dipakai. Izinkan akses mikrofon di browser, atau pakai Unggah file.', true);
+  }
+};
+$('tFile').onchange = async (e) => { const f = e.target.files[0]; if (f) await siapkanContoh(await f.arrayBuffer()); };
+$('tBatal').onclick = () => { hentikanRekam(); $('dlgTambah').close(); };
+$('dlgTambah').addEventListener('close', hentikanRekam);
+
+function cekIsian(perluNama) {
+  if (perluNama && !$('tNama').value.trim()) { pesanTambah('Isi dulu nama suara.', true); return false; }
+  if (!contoh) { pesanTambah('Rekam atau unggah contoh suara dulu.', true); return false; }
+  if (!$('tTeks').value.trim()) { pesanTambah('Isi teks yang diucapkan di contoh suara.', true); return false; }
+  return true;
+}
+function kunciTombol(ya) {
+  for (const id of ['tUji', 'tRekam', 'tBatal', 'tSetuju']) $(id).disabled = ya;
+  $('tSimpan').disabled = ya || !$('tSetuju').checked;
+}
+$('tSetuju').onchange = () => { $('tSimpan').disabled = !$('tSetuju').checked; };
+
+$('tUji').onclick = async () => {
+  if (!cekIsian(false)) return;
+  kunciTombol(true); pesanTambah('Membuat contoh bacaan… (±1–3 menit)');
+  try {
+    const r = await fetch('/api/suara/uji', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ wav: contoh.b64, teks: $('tTeks').value }) });
+    if (!r.ok) { const j = await r.json().catch(() => ({})); pesanTambah(j.galat || 'Gagal membuat contoh.', true); }
+    else {
+      $('tHasilUji').src = URL.createObjectURL(await r.blob()); $('tHasilUji').hidden = false; $('tHasilUji').play();
+      pesanTambah('Dengarkan hasilnya. Kalau sudah mirip, tekan Simpan.');
+    }
+  } catch (e) { pesanTambah('TeGe Suara tidak tersambung.', true); }
+  kunciTombol(false);
+};
+
+$('tSimpan').onclick = async () => {
+  if (!cekIsian(true)) return;
+  if (!$('tSetuju').checked) return pesanTambah('Centang dulu pernyataan di atas tombol Simpan.', true);
+  kunciTombol(true); pesanTambah('Menyimpan…');
+  try {
+    const r = await fetch('/api/suara/tambah', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nama: $('tNama').value, wav: contoh.b64, teks: $('tTeks').value, setuju: $('tSetuju').checked }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) pesanTambah(j.galat || 'Gagal menyimpan.', true);
+    else {
+      await fetch('/api/suara/pilih', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: j.id }) });
+      jejakSuara = ''; $('dlgTambah').close(); muat();
+    }
+  } catch (e) { pesanTambah('TeGe Suara tidak tersambung.', true); }
+  kunciTombol(false);
+};
+
+muat();
+setInterval(muat, 1500);
+</script>
+</body>
+</html>

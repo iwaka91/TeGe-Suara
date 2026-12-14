@@ -1,0 +1,7 @@
+# Jangan masukkan model, alat, dan hasil kerja ke repo
+alat/
+.venv/
+data/
+hasil/
+suara_saya/
+__pycache__/
