@@ -10,6 +10,9 @@ mkdir -p out/{classes,dex,lib/arm64-v8a,tests}
 javac -encoding UTF-8 -d out/tests src/{Engine,Models,Sound}.java tests/Probe.java
 java -ea -cp out/tests id.tege.suara.Probe
 "$bt/aapt2" compile --dir res -o out/res.zip
+mkdir -p out/assets/suara
+cp -r "../Aplikasi Windows/app/suara/." out/assets/suara/
+test "$(find out/assets/suara -name kunci_suara.wav | wc -l)" = 12
 "$bt/aapt2" link -I "$android" --manifest AndroidManifest.xml -A out/assets -o out/base.apk out/res.zip
 javac --release 11 -encoding UTF-8 -cp "$android" -d out/classes src/*.java
 "$bt/d8" --release --lib "$android" --min-api 29 --output out/dex out/classes/id/tege/suara/*.class

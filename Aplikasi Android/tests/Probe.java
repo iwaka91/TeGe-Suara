@@ -18,7 +18,13 @@ public class Probe {
         assert samples.length==96000 && samples[7]>0.12;
         try { Sound.readWav(new ByteArrayInputStream(new byte[80])); throw new AssertionError(); }
         catch(IOException expected){}
-        System.out.println("WAV, SRT, segmentation OK");
+        File[] keys=new File("../Aplikasi Windows/app/suara").listFiles(File::isDirectory);
+        assert keys!=null && keys.length==12;
+        for(File k:keys){
+            try(InputStream in=new FileInputStream(new File(k,"kunci_suara.wav"))){assert Sound.readWav(in).length>0;}
+            assert new File(k,"kunci_suara.txt").length()>20;
+        }
+        System.out.println("WAV, SRT, segmentation, 12 voice keys OK");
         if(args.length==0)return;
         Models m=new Models(new File("out"));
         Models.Report log=(s,p)->{if(p==100) System.out.println(s);};

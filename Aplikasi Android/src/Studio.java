@@ -23,9 +23,12 @@ public final class Studio extends Activity {
     static final int INK=0xff102d34, TEAL=0xff086757, MINT=0xff75ecc5, DIM=0xff50676b,
         BG=0xfff1f5f4, WHITE=0xffffffff, DARK=0xff163a40, SOFT=0xffe2f5ed;
     static final String[] LANG={"id","jv","bjn","en","ms","ja","ko","zh",""};
-    static final String[] STYLE={"female, young adult","male, middle-aged, low pitch",
-        "female, middle-aged","male, young adult","", ""};
-    static final int CLONE=5;
+    static final String[] VOICE={"dani","hadi","feri","hariz","ahmad","neng","yani","wati","kasturi","leci","siti","siva"};
+    static final String[] CHOICES={"Dani · cowok, dewasa muda","Hadi · cowok, paruh baya","Feri · cowok, remaja",
+        "Hariz · cowok, remaja","Ahmad · cowok, anak","Neng · cewek, dewasa muda","Yani · cewek, dewasa muda",
+        "Wati · cewek, paruh baya","Kasturi · cewek, remaja","Leci · cewek, anak","Siti · cewek, anak","Siva · cewek, anak",
+        "Tambah suara (rekaman sendiri)"};
+    static final int CLONE=12;
     final ExecutorService worker=Executors.newSingleThreadExecutor();
     final ArrayList<View> controls=new ArrayList<>();
     Models models;
@@ -144,8 +147,8 @@ public final class Studio extends Activity {
         input.setText(prefs.getString("text","Halo, saya Tingang. Hari ini kita akan belajar sejarah Indonesia."));
         space(script,14);
         lang=select(script,"Bahasa","Indonesia","Jawa","Banjar","Inggris","Melayu","Jepang","Korea","Mandarin","Otomatis");
-        style=select(script,"Karakter suara","Perempuan muda","Pria bernada rendah","Perempuan dewasa","Pria muda","Otomatis","Suara referensi");
-        lang.setSelection(prefs.getInt("lang",0));style.setSelection(prefs.getInt("style",0));
+        style=select(script,"Suara",CHOICES);
+        lang.setSelection(prefs.getInt("lang",0));style.setSelection(Math.min(prefs.getInt("voice",0),CLONE));
         reference=box(script,false,0,0,0);
         profile=select(reference,"Profil lokal","Suara 1","Suara 2","Suara 3");
         slot=prefs.getInt("slot",0);profile.setSelection(slot);
@@ -171,7 +174,7 @@ public final class Studio extends Activity {
         flex(button(save,"Simpan WAV",SOFT,TEAL,()->export(30)));space(save,8);
         flex(button(save,"Simpan SRT",SOFT,TEAL,()->export(31)));
         space(output,8);button(output,"Simpan WAV dalam ZIP",SOFT,TEAL,()->export(32));
-        space(content,8);info=label(content,"OmniVoice  •  CPU ARM64  •  24 kHz  •  v0.1.1",12,DIM,false);
+        space(content,8);info=label(content,"OmniVoice  •  CPU ARM64  •  24 kHz  •  v0.1.2",12,DIM,false);
         info.setGravity(Gravity.CENTER);
         LinearLayout dock=box(root,false,INK,14,0);
         status=label(dock,"",13,WHITE,false);space(dock,6);
@@ -179,6 +182,7 @@ public final class Studio extends Activity {
         progress.setProgressTintList(android.content.res.ColorStateList.valueOf(MINT));dock.addView(progress,-1,dp(6));
         space(dock,6);generate=button(dock,"Buat suara",MINT,INK,this::generate);
         abort=button(dock,"Batalkan",DARK,WHITE,this::cancelTask);controls.remove(abort);
+        space(dock,6);label(dock,"TeGe Suara ©2026 | totogutomo.com",11,0xffa9bfc2,false).setGravity(Gravity.CENTER);
         latest=new File(getFilesDir(),prefs.getString("last","empty"));
         if(!new File(latest,"audio.wav").isFile() || !new File(latest,"audio.srt").isFile())latest=null;
         metrics.setText(prefs.getString("metrics",""));
@@ -206,11 +210,15 @@ public final class Studio extends Activity {
         output.setVisibility(latest==null?View.GONE:View.VISIBLE);
     }
     void about(){
-        StringBuilder t=new StringBuilder("TéGé Suara 0.1.1\nOmniVoice • k2-fsa, Han Zhu dkk.\nBobot CC BY-NC, hanya untuk penggunaan nonkomersial.\nhttps://huggingface.co/k2-fsa/OmniVoice\n\nKonversi GGUF oleh Serveurperso.\nhttps://huggingface.co/Serveurperso/OmniVoice-GGUF\n\nNaskah dan rekaman diproses di perangkat. Internet hanya dipakai saat mengunduh model. SRT mengikuti durasi tiap segmen audio, tanpa penyelarasan per kata.\n");
+        StringBuilder t=new StringBuilder("TéGé Suara 0.1.2\nToto Gutomo\nGuru SMA Negeri 3 Maliku\ntotogutomo.com\n\nDukung pengembang dg traktir:\nhttps://saweria.co/totogutomo\n\n12 suara bawaan dibuat dengan voice design OmniVoice, bukan tiruan suara orang.\n\nOmniVoice • k2-fsa, Han Zhu dkk.\nBobot CC BY-NC, hanya untuk penggunaan nonkomersial.\nhttps://huggingface.co/k2-fsa/OmniVoice\n\nKonversi GGUF oleh Serveurperso.\nhttps://huggingface.co/Serveurperso/OmniVoice-GGUF\n\nNaskah dan rekaman diproses di perangkat. Internet hanya dipakai saat mengunduh model. SRT mengikuti durasi tiap segmen audio, tanpa penyelarasan per kata.\n");
         for(String f:new String[]{"OmniVoice.txt","GGML.txt"})try(BufferedReader r=new BufferedReader(new InputStreamReader(getAssets().open(f)))){
             t.append("\n").append(f).append("\n");String line;while((line=r.readLine())!=null)t.append(line).append('\n');
         }catch(Exception ignored){}
-        new AlertDialog.Builder(this).setTitle("Tentang & lisensi").setMessage(t.toString()).setPositiveButton("Tutup",null).show();
+        new AlertDialog.Builder(this).setTitle("Tentang & lisensi").setMessage(t.toString()).setPositiveButton("Tutup",null)
+            .setNeutralButton("Traktir",(d,w)->{
+                try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://saweria.co/totogutomo")));}
+                catch(ActivityNotFoundException e){message("https://saweria.co/totogutomo");}
+            }).show();
     }
     void license(Runnable next){
         new AlertDialog.Builder(this).setTitle("Gunakan model OmniVoice?")
@@ -262,9 +270,9 @@ public final class Studio extends Activity {
                 .setPositiveButton("Bagikan",(d,w)->{
                     Intent send=new Intent(Intent.ACTION_SEND)
                         .setType(ext.equals("wav")?"audio/wav":ext.equals("zip")?"application/zip":"application/x-subrip")
-                        .putExtra(Intent.EXTRA_STREAM,saved.uri)
-                        .setClipData(ClipData.newRawUri(saved.name,saved.uri))
-                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        .putExtra(Intent.EXTRA_STREAM,saved.uri);
+                    send.setClipData(ClipData.newRawUri(saved.name,saved.uri));
+                    send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                     try{startActivity(Intent.createChooser(send,"Bagikan berkas"));}
                     catch(ActivityNotFoundException e){message("Buka berkas dari Download/TeGe-Suara.");}
                 }).setNegativeButton("Tutup",null).show();
@@ -386,16 +394,24 @@ public final class Studio extends Activity {
         String language=LANG[lang.getSelectedItemPosition()];
         if(script.isEmpty()){input.setError("Isi naskah dahulu");return;}
         File ref=choice==CLONE?voice():null;
+        String builtin=choice<CLONE?VOICE[choice]:null;
         if(ref!=null&&(!ref.exists()||trans.isEmpty())){message("Pilih WAV dan isi transkripnya dahulu.");return;}
         List<String> parts=Sound.split(script);
         if(parts.size()>150){message("Batasi hingga 150 segmen per proses.");return;}
         persist();
-        task("Memuat OmniVoice ke memori…",()->synth(parts,language,choice,num,ref,trans));
+        task("Memuat OmniVoice ke memori…",()->synth(parts,language,builtin,num,ref,trans));
     }
-    String synth(List<String> parts,String language,int choice,int num,File ref,String trans)throws Exception{
+    String synth(List<String> parts,String language,String builtin,int num,File ref,String trans)throws Exception{
         long begin=SystemClock.elapsedRealtime();
         float[] samples=null;
-        if(ref!=null)try(InputStream in=new FileInputStream(ref)){samples=Sound.readWav(in);}
+        if(ref!=null){
+            try(InputStream in=new FileInputStream(ref)){samples=Sound.readWav(in);}
+        }else if(builtin!=null){
+            try(InputStream in=getAssets().open("suara/"+builtin+"/kunci_suara.wav")){samples=Sound.readWav(in);}
+            ByteArrayOutputStream key=new ByteArrayOutputStream();
+            try(InputStream in=getAssets().open("suara/"+builtin+"/kunci_suara.txt")){transfer(in,key,65536);}
+            trans=new String(key.toByteArray(),StandardCharsets.UTF_8).trim();
+        }
         Engine.stop(false);nativeActive=true;
         long ctx=0;
         File dir=new File(getFilesDir(),"TeGe-"+System.currentTimeMillis());
@@ -412,7 +428,7 @@ public final class Studio extends Activity {
                 for(int i=0;i<parts.size();i++){
                     String text=parts.get(i);
                     report("Segmen "+(i+1)+" / "+parts.size()+"   ·   "+num+" langkah   ·   CPU",i*100/parts.size());
-                    short[] pcm=Engine.speak(ctx,utf(text),utf(language),utf(STYLE[choice]),num,42,samples,utf(trans));
+                    short[] pcm=Engine.speak(ctx,utf(text),utf(language),utf(""),num,42,samples,utf(trans));
                     check();
                     if(frames>0){out.write(new byte[9600]);frames+=4800;}
                     int start=frames;
@@ -451,7 +467,7 @@ public final class Studio extends Activity {
     void stopPlayer(){if(player!=null){player.release();player=null;play.setText("Putar audio");}}
     void persist(){
         saveSlot();
-        prefs.edit().putString("text",input.getText().toString()).putInt("style",style.getSelectedItemPosition())
+        prefs.edit().putString("text",input.getText().toString()).putInt("voice",style.getSelectedItemPosition())
             .putInt("lang",lang.getSelectedItemPosition()).putInt("steps",steps.getSelectedItemPosition()).putInt("slot",slot).apply();
     }
     @Override protected void onPause(){persist();super.onPause();}
